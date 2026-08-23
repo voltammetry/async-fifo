@@ -79,7 +79,7 @@ releasing reset doesn't itself cause a metastability problem.
 length, no margin. Nothing gets read during the burst. Synchronizer latency costs
 throughput when reads and writes overlap, but it's never a correctness issue.
 
-## Testbench
+## testbench
 
 The scoreboard is fed by monitors watching the DUT's pins, not by the stimulus tasks. The
 write monitor only records a write on cycles where the DUT actually took it
@@ -91,7 +91,7 @@ Three phases, with the two clocks at unrelated periods (half-periods of 3 and 20
 directed fill-and-drain, a smaller random burst, then 1200 concurrent transactions in a
 fork/join with random gaps between accesses. Watchdog at `#500000` in case it hangs.
 
-### The bug I hit
+### the bug
 
 The scoreboard was reporting mismatches, but the data wasn't randomly bad. It was offset by
 exactly one position from some point on. 
@@ -110,7 +110,7 @@ task at all anymore. It's driven off monitors watching the pins, so it stays rig
 if the task's control flow is wrong. The second part was moreso for my sanity, and I think the
 testbench would've worked without. But good practice.
 
-## Assertions
+## assertions
 
 Bound onto the DUT, all with `disable iff` on the right synchronized reset:
 
@@ -122,7 +122,7 @@ Bound onto the DUT, all with `disable iff` on the right synchronized reset:
 Checked each one actually fires by breaking the thing it's supposed to catch, watching it
 trip, then putting it back.
 
-## Coverage
+## coverage
 
 Covering full, empty, occupancy (empty / near-empty / middle / near-full / full),
 simultaneous read+write, write burst length, and a cross of full against simultaneous
